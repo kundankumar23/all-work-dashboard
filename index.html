@@ -24,24 +24,33 @@
       <span>Workspace</span>
     </a>
 
-    <nav class="navigation">
+    <nav class="navigation" aria-label="Main navigation">
       <p class="nav-label">WORKSPACE</p>
 
-      <a href="#dashboard" class="nav-link is-active">
+      <a href="#dashboard"
+         class="nav-link main-nav-link is-active"
+         data-view="all"
+         aria-current="page">
         <span>▦</span> All work
       </a>
 
-      <a href="#priority-section" class="nav-link">
+      <a href="#priority-section"
+         class="nav-link main-nav-link"
+         data-view="priority">
         <span>⚑</span> Priority work
       </a>
 
       <p class="nav-label">CLIENTS</p>
+
       <div id="client-links" class="client-links">
         <!-- Generated from JSON -->
       </div>
 
       <p class="nav-label">WORKSPACE INFO</p>
-      <a href="#work-section" class="nav-link">
+
+      <a href="#work-section"
+         class="nav-link main-nav-link"
+         data-view="jobs">
         <span>▤</span> All jobs
       </a>
     </nav>
@@ -64,10 +73,13 @@
         ☰
       </button>
 
-      <div class="breadcrumb">Workspace / <strong>All work</strong></div>
+      <div class="breadcrumb">
+        Workspace / <strong>All work</strong>
+      </div>
 
       <div class="topbar-actions">
         <span class="today-label" id="today-label">Workspace overview</span>
+
         <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark theme">
           ◐ <span>Theme</span>
         </button>
@@ -83,6 +95,7 @@
 
       <div class="view-controls">
         <label for="data-mode">Demo mode</label>
+
         <select id="data-mode">
           <option value="normal">Normal · 1x</option>
           <option value="empty">Empty · 0 jobs</option>
@@ -159,6 +172,7 @@
           <h2>Needs attention</h2>
           <p>Important work that should not be missed.</p>
         </div>
+
         <span class="priority-caption">Sorted by urgency</span>
       </div>
 
@@ -179,6 +193,7 @@
 
         <div class="search-box">
           <span>⌕</span>
+
           <input
             type="search"
             id="search-input"
