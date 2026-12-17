@@ -114,6 +114,6 @@ The generated suggestions were reviewed, integrated, and tested as part of the i
 
 ## Deployment
 
-Live Demo: 
+Live Demo: https://kundankumar23.github.io/all-work-dashboard/
 
 GitHub Repository: https://github.com/kundankumar23/all-work-dashboard
