@@ -1,58 +1,119 @@
-# Frontend assignment: "What do I do first?"
+# All Work — Work Tracker Dashboard
 
-This repo is a working copy of one screen from a production studio's work tracker: **All work**, a list of 50 jobs across 5 clients. Every item has the same visual weight, so the late and blocked work hides among the rest.
+A redesigned work-tracking dashboard that helps production teams quickly identify urgent tasks, blocked work, upcoming deadlines, and overall workload across multiple clients.
 
-![The starting screen](docs/starting-screen.png)
+## Project Overview
 
-All names, clients and brands in this repo are made up.
+The dashboard redesign focuses on answering three important questions when someone opens the screen at 10 AM:
 
-## Your task
+1. **What needs my attention first?** — Identify urgent, overdue, and blocked work.
+2. **What is happening across the team?** — Understand workload, task progress, and client activity.
+3. **What should I work on next?** — Find and filter tasks by priority, status, client, and search.
 
-**1. Decide what matters (in your notes).** Write down the 3 questions a person opening this screen at 10 am most wants answered.
+The goal is to make important information easier to identify without requiring users to inspect all 50 jobs individually.
 
-**2. Redesign the screen so each of those questions can be answered in under 5 seconds.** You may remove, group, hide behind a click, or reorder anything. You may not drop information the person needs.
+## Features
 
-**3. Build it here.** Change this page in place: HTML/CSS/JS, or move it to React or any framework you like. It must:
+- Dashboard overview with key work statistics.
+- Priority-focused work section.
+- Work items grouped by useful information and status.
+- Client overview and workload visibility.
+- Search and filtering functionality.
+- Responsive layout for desktop and mobile screens.
+- Light and dark themes.
+- Normal, empty, and overloaded demo states.
+- Overloaded mode displays 5× the normal workload.
+- Real data loaded from JSON files.
 
-- work on a laptop screen and a phone screen, in light and dark themes
-- read the real data from `data/` (filters must work on the data, not on a hard-coded mockup)
-- show three states: normal, empty (no data), and overloaded (5x the normal data)
+## Design Decisions
 
-**Time:** about 5 hours in total. Take up to 5 days.
+### What I removed
+- Reduced unnecessary visual competition between work items.
+- Avoided giving every task the same visual importance.
+- Removed repetitive information from areas where it did not help users make decisions.
 
-**AI tools are allowed.** Add a short note on how you used them.
+### What I grouped
+- Grouped related work information into dashboard sections.
+- Organized tasks using status and priority.
+- Kept client-related information together to make workload easier to understand.
 
-## Run it
+### What I moved
+- Prioritized important work near the top of the dashboard.
+- Made search and filters accessible near the work list.
+- Kept detailed task information in the main work area instead of giving every item equal prominence.
 
-No install needed. From this folder:
+These changes are intended to help users identify what needs attention first and navigate the workload more efficiently.
+
+## Technology Stack
+
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- JSON
+
+No frontend framework or additional installation is required.
+
+## Project Structure
+
+```text
+all-work-dashboard/
+├── data/
+│   ├── work-items.json
+│   └── people-and-clients.json
+├── docs/
+├── index.html
+├── styles.css
+├── app.js
+└── README.md
+```
+
+## Data
+
+The dashboard loads its information from:
+
+- `data/work-items.json` — work items, priorities, statuses, owners, clients, and due dates.
+- `data/people-and-clients.json` — team member details and client information.
+
+Search, filters, and dashboard sections operate on the loaded data rather than a hard-coded visual mockup.
+
+## Running Locally
+
+Opening `index.html` directly may prevent JSON data from loading. Run a local server instead.
+
+Using Python:
 
 ```bash
 python3 -m http.server 8000
-# or: npx serve .
 ```
 
-Then open http://localhost:8000. (Opening `index.html` directly won't load the data, because browsers block `fetch` from `file://`.)
+Or using Node.js:
 
-## The data
+```bash
+npx serve .
+```
 
-- `data/work-items.json`: `today` (treat this as the current date) and the 50 `items`. Each has `id`, `title`, `client`, `brand`, `type`, `status` (`todo`, `in_progress`, `client_review`, `blocked`, `done`), `priority` (`low`, `normal`, `high`, `urgent`), `owners` (initials) and `due` (YYYY-MM-DD).
-- `data/people-and-clients.json`: who the initials belong to, and each client's brands.
+Open `http://localhost:8000` in your browser.
 
-You may add fields if your design needs them; say which and why.
+## Demo States
 
-## How to submit
+The dashboard includes three modes:
 
-1. Click **Use this template** (or fork) to make your own copy, and work there. Please don't open pull requests against this repo.
-2. Commit as you go: we read your commit history to see how the design changed.
-3. Deploy it (Vercel, Netlify or GitHub Pages) and send us:
-   - the link to your repo
-   - the live link
-   - a short note (max 1 page): your 3 questions, and what you removed, grouped and moved, and why.
+- **Normal:** Displays the standard dataset.
+- **Empty:** Demonstrates how the dashboard behaves when there are no work items.
+- **Overloaded:** Displays five times the normal workload to test the interface with a larger dataset.
 
-## What we look at
+## Responsive Design and Themes
 
-- **Clarity and hierarchy:** the 3 questions are answerable at a glance; late work is obvious without reading.
-- **What you cut or grouped, and why:** clear reasons tied to what the person needs.
-- **Built page quality:** the live link works on phone and laptop, with real data and both themes.
-- **States and real data:** empty and overloaded states handled well.
-- **Consistency:** the same spacing, type sizes and colours throughout.
+The interface supports laptop and mobile screen sizes. It also includes light and dark themes for different viewing preferences.
+
+## AI Tools Usage
+
+ChatGPT was used as an AI assistance tool during development for guidance on code structure, responsive styling, JavaScript functionality, debugging, and improving the dashboard layout.
+
+The generated suggestions were reviewed, integrated, and tested as part of the implementation.
+
+## Deployment
+
+Live Demo: 
+
+GitHub Repository: https://github.com/kundankumar23/all-work-dashboard
